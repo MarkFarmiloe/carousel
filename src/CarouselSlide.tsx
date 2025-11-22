@@ -1,4 +1,4 @@
-import { ComponentPropsWithRef } from "react";
+import { ComponentPropsWithRef, ReactNode } from "react";
 
 const CarouselSlide = ({
   attribution,
@@ -6,7 +6,7 @@ const CarouselSlide = ({
   imgUrl,
   ...rest
 }: {
-  attribution?: string;
+  attribution?: ReactNode;
   description?: string;
   imgUrl?: string;
 } & ComponentPropsWithRef<"figure">) => (

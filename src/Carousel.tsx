@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { ReactNode, useState } from "react";
 import CarouselButton from "./CarouselButton";
 import CarouselSlide from "./CarouselSlide";
 
 type Slide = {
   imgUrl?: string;
   description?: string;
-  attribution?: string;
+  attribution?: ReactNode;
 };
 
 const Carousel = ({ slides }: { slides?: Slide[] }) => {
