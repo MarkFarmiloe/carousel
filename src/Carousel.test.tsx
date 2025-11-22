@@ -22,7 +22,7 @@ describe("Carousel", () => {
   ];
 
   it("renders successfully", () => {
-    render(<Carousel />);
+    render(<Carousel slides={[]} />);
     expect(screen.getByTestId("carousel")).toBeInTheDocument();
   });
   it("renders the first slide by default", () => {
