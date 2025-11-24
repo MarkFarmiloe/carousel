@@ -10,8 +10,8 @@ type Slide = {
 
 export type CarouselProps = {
   slides: Slide[];
-  defaultImgHeight?: CarouselSlideProps["imgHeight"]
-}
+  defaultImgHeight?: CarouselSlideProps["imgHeight"];
+};
 
 const Carousel = ({ slides, defaultImgHeight }: CarouselProps) => {
   const [slideNo, setSlideNo] = useState(0);

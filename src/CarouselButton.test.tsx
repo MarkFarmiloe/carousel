@@ -18,12 +18,12 @@ describe("CarouselButton", () => {
     render(
       <CarouselButton className={className} data-action={dataAction}>
         Button text
-      </CarouselButton>
+      </CarouselButton>,
     );
     expect(screen.getByRole("button")).toHaveClass(className);
     expect(screen.getByRole("button")).toHaveAttribute(
       "data-action",
-      dataAction
+      dataAction,
     );
   });
 });
