@@ -1,6 +1,7 @@
-import { ReactNode, useState } from "react";
+import { ReactNode } from "react";
 import CarouselButton from "./CarouselButton";
 import CarouselSlide, { CarouselSlideProps } from "./CarouselSlide";
+import { useSlideIndex } from "./useSlideIndex";
 
 type Slide = {
   imgUrl?: string;
@@ -19,26 +20,18 @@ const Carousel = ({
   DefaultImgComponent,
   defaultImgHeight,
 }: CarouselProps) => {
-  const [slideNo, setSlideNo] = useState(0);
-  const moveNext = () => {
-    if (!slides) return;
-    setSlideNo((i) => (i + 1) % slides.length);
-  };
-  const movePrev = () => {
-    if (!slides) return;
-    setSlideNo((i) => (i + slides.length - 1) % slides.length);
-  };
+  const [slideIndex, prevSlide, nextSlide] = useSlideIndex(slides);
   return (
     <div data-testid="carousel">
       <CarouselSlide
         ImgComponent={DefaultImgComponent}
         imgHeight={defaultImgHeight}
-        {...slides?.[slideNo]}
+        {...slides?.[slideIndex]}
       />
-      <CarouselButton data-testid="prev-button" onClick={movePrev}>
+      <CarouselButton data-testid="prev-button" onClick={prevSlide}>
         Prev
       </CarouselButton>
-      <CarouselButton data-testid="next-button" onClick={moveNext}>
+      <CarouselButton data-testid="next-button" onClick={nextSlide}>
         Next
       </CarouselButton>
     </div>
