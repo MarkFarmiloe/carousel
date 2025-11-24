@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useTimeout } from "./useTimeout";
 
 export const useSlideIndex = (
@@ -22,14 +22,19 @@ export const useSlideIndex = (
       setSlideIndexState(decrement(slides.length));
     }
   };
-  const incrementSlideIndex = () => {
-    if (!slides) return;
-    if (onSlideIndexChange) {
-      onSlideIndexChange(increment(slides.length)(slideIndex));
+
+  // Store a reference to onSlideIndexChange to avoid dependency issues.
+  const onSlideIndexChangeRef = useRef(onSlideIndexChange);
+  onSlideIndexChangeRef.current = onSlideIndexChange;
+
+  const incrementSlideIndex = useCallback(() => {
+    if (!slides?.length) return;
+    if (onSlideIndexChangeRef.current) {
+      onSlideIndexChangeRef.current(increment(slides.length)(slideIndex));
     } else {
       setSlideIndexState(increment(slides.length));
     }
-  };
+  }, [slides?.length, slideIndex]);
 
   useTimeout(autoAdvanceInterval, incrementSlideIndex);
 
