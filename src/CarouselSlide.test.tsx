@@ -27,7 +27,7 @@ describe("CarouselSlide", () => {
     render(<CarouselSlide {...props} />);
     const figcaption = screen.getByTestId("caption");
     expect(figcaption).toHaveTextContent(
-      `${props.description} ${props.attribution}`,
+      `${props.description} ${props.attribution}`
     );
   });
   it("passes other props through to the <figure>", () => {
@@ -39,5 +39,15 @@ describe("CarouselSlide", () => {
     const figure = screen.getByRole("figure");
     expect(figure).toHaveClass(props.className);
     expect(figure).toHaveAttribute("data-test-name", props["data-test-name"]);
+  });
+  it("has the expected static styles", () => {
+    render(<CarouselSlide />);
+    const img = screen.getByRole("img");
+    expect(img).toHaveStyleRule("object-fit", "cover");
+    expect(img).toHaveStyleRule("width", "100%");
+  });
+  it("uses `imgHeight` as the height of the <img>", () => {
+    render(<CarouselSlide imgHeight="123px" />);
+    expect(screen.getByRole("img")).toHaveStyleRule("height", "123px");
   });
 });

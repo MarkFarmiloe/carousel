@@ -37,6 +37,7 @@
     "eslint-plugin-testing-library": "^7.13.5",
     "globals": "^16.5.0",
     "happy-dom": "^20.0.10",
+    "jest-styled-components": "^7.2.0",
     "npm-check": "^6.0.1",
     "postcss-styled-syntax": "^0.7.1",
     "prettier": "^3.6.2",
