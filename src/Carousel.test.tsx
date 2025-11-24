@@ -68,4 +68,42 @@ describe("Carousel", () => {
     const img = screen.getByRole("img");
     expect(img).toHaveStyleRule("height", "1234px");
   });
+
+  describe("with controlled slideIndex", () => {
+    const onSlideIndexChange = vi.fn();
+    const renderCarouselWithSlideIndex = () =>
+      render(
+        <Carousel
+          slides={slides}
+          slideIndex={1}
+          onSlideIndexChange={onSlideIndexChange}
+        />
+      );
+    beforeEach(() => {
+      onSlideIndexChange.mockReset();
+    });
+    it("shows the slide corresponding to slideIndex", () => {
+      renderCarouselWithSlideIndex();
+      const img = screen.getByRole("img");
+      expect(img).toHaveAttribute("src", slides[1].imgUrl);
+    });
+    it("calls onSlideIndexChange when Prev is clicked", async () => {
+      renderCarouselWithSlideIndex();
+      const img = screen.getByRole("img");
+      const prevButton = screen.getByTestId("prev-button");
+      const user = userEvent.setup();
+      await user.click(prevButton);
+      expect(img).toHaveAttribute("src", slides[1].imgUrl); // no change
+      expect(onSlideIndexChange).toHaveBeenCalledWith(0);
+    });
+    it("calls onSlideIndexChange when Next is clicked", async () => {
+      renderCarouselWithSlideIndex();
+      const img = screen.getByRole("img");
+      const nextButton = screen.getByTestId("next-button");
+      const user = userEvent.setup();
+      await user.click(nextButton);
+      expect(img).toHaveAttribute("src", slides[1].imgUrl); // no change
+      expect(onSlideIndexChange).toHaveBeenCalledWith(2);
+    });
+  });
 });

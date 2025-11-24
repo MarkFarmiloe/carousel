@@ -1,14 +1,32 @@
 import { useState } from "react";
 
-export const useSlideIndex = (slides?: unknown[]) => {
-  const [slideIndex, setSlideIndex] = useState(0);
+export const useSlideIndex = (
+  slides?: unknown[],
+  slideIndexProp?: number,
+  onSlideIndexChange?: (newSlideIndex: number) => void
+) => {
+  const [slideIndexState, setSlideIndexState] = useState(0);
+  const slideIndex = slideIndexProp ?? slideIndexState;
+
+  const decrement = (length: number) => (i: number) =>
+    (i + length - 1) % length;
+  const increment = (length: number) => (i: number) => (i + 1) % length;
+
   const decrementSlideIndex = () => {
     if (!slides) return;
-    setSlideIndex((i) => (i + slides.length - 1) % slides.length);
+    if (onSlideIndexChange) {
+      onSlideIndexChange(decrement(slides.length)(slideIndex));
+    } else {
+      setSlideIndexState(decrement(slides.length));
+    }
   };
   const incrementSlideIndex = () => {
     if (!slides) return;
-    setSlideIndex((i) => (i + 1) % slides.length);
+    if (onSlideIndexChange) {
+      onSlideIndexChange(increment(slides.length)(slideIndex));
+    } else {
+      setSlideIndexState(increment(slides.length));
+    }
   };
 
   return [slideIndex, decrementSlideIndex, incrementSlideIndex] as const;
