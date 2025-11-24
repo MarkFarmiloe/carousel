@@ -13,6 +13,7 @@ export type CarouselProps = {
   slides: Slide[];
   slideIndex?: number;
   onSlideIndexChange?: (newSlideIndex: number) => void;
+  autoAdvanceInterval?: number;
   DefaultImgComponent?: CarouselSlideProps["ImgComponent"];
   defaultImgHeight?: CarouselSlideProps["imgHeight"];
 };
@@ -21,13 +22,15 @@ const Carousel = ({
   slides,
   slideIndex: slideIndexProp,
   onSlideIndexChange,
+  autoAdvanceInterval,
   DefaultImgComponent,
   defaultImgHeight,
 }: CarouselProps) => {
   const [slideIndex, prevSlide, nextSlide] = useSlideIndex(
     slides,
     slideIndexProp,
-    onSlideIndexChange
+    onSlideIndexChange,
+    autoAdvanceInterval
   );
   return (
     <div data-testid="carousel">

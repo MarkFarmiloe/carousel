@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useTimeout } from "./useTimeout";
 
 export const useSlideIndex = (
   slides?: unknown[],
   slideIndexProp?: number,
-  onSlideIndexChange?: (newSlideIndex: number) => void
+  onSlideIndexChange?: (newSlideIndex: number) => void,
+  autoAdvanceInterval?: number
 ) => {
   const [slideIndexState, setSlideIndexState] = useState(0);
   const slideIndex = slideIndexProp ?? slideIndexState;
@@ -28,6 +30,8 @@ export const useSlideIndex = (
       setSlideIndexState(increment(slides.length));
     }
   };
+
+  useTimeout(autoAdvanceInterval, incrementSlideIndex);
 
   return [slideIndex, decrementSlideIndex, incrementSlideIndex] as const;
 };

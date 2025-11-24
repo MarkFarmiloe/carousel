@@ -5,5 +5,7 @@ export default defineConfig({
     globals: true,
     environment: "happy-dom",
     setupFiles: ["test-setup.ts"],
+    // Workaround for testing-librarry/react-testing-library#1197
+    fakeTimers: { shouldAdvanceTime: true },
   },
 });
