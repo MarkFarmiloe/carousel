@@ -10,10 +10,15 @@ type Slide = {
 
 export type CarouselProps = {
   slides: Slide[];
+  DefaultImgComponent?: CarouselSlideProps["ImgComponent"];
   defaultImgHeight?: CarouselSlideProps["imgHeight"];
 };
 
-const Carousel = ({ slides, defaultImgHeight }: CarouselProps) => {
+const Carousel = ({
+  slides,
+  DefaultImgComponent,
+  defaultImgHeight,
+}: CarouselProps) => {
   const [slideNo, setSlideNo] = useState(0);
   const moveNext = () => {
     if (!slides) return;
@@ -25,7 +30,11 @@ const Carousel = ({ slides, defaultImgHeight }: CarouselProps) => {
   };
   return (
     <div data-testid="carousel">
-      <CarouselSlide imgHeight={defaultImgHeight} {...slides?.[slideNo]} />
+      <CarouselSlide
+        ImgComponent={DefaultImgComponent}
+        imgHeight={defaultImgHeight}
+        {...slides?.[slideNo]}
+      />
       <CarouselButton data-testid="prev-button" onClick={movePrev}>
         Prev
       </CarouselButton>
