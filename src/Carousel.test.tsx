@@ -57,7 +57,7 @@ describe("Carousel", () => {
   it("passes DefaultImgComponent to the CarouselSlide", () => {
     const DefaultImgComponent = () => <img data-testid="Test image" />;
     render(
-      <Carousel slides={slides} DefaultImgComponent={DefaultImgComponent} />
+      <Carousel slides={slides} DefaultImgComponent={DefaultImgComponent} />,
     );
     const img = screen.getByRole("img");
     expect(img).toHaveAttribute("data-testid", "Test image");
@@ -77,7 +77,7 @@ describe("Carousel", () => {
           slides={slides}
           slideIndex={1}
           onSlideIndexChange={onSlideIndexChange}
-        />
+        />,
       );
     beforeEach(() => {
       onSlideIndexChange.mockReset();
@@ -110,7 +110,7 @@ describe("Carousel", () => {
     it("advances the slide according to autoAdvanceInterval", () => {
       const autoAdvanceInterval = 5_000;
       render(
-        <Carousel slides={slides} autoAdvanceInterval={autoAdvanceInterval} />
+        <Carousel slides={slides} autoAdvanceInterval={autoAdvanceInterval} />,
       );
       const img = screen.getByRole("img");
       expect(img).toHaveAttribute("src", slides[0].imgUrl);

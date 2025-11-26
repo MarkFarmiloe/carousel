@@ -5,7 +5,7 @@ export const useSlideIndex = (
   slides?: unknown[],
   slideIndexProp?: number,
   onSlideIndexChange?: (newSlideIndex: number) => void,
-  autoAdvanceInterval?: number
+  autoAdvanceInterval?: number,
 ) => {
   const [slideIndexState, setSlideIndexState] = useState(0);
   const slideIndex = slideIndexProp ?? slideIndexState;

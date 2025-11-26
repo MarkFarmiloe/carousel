@@ -5,7 +5,7 @@ const DEFAULT_IMG_HEIGHT = "500px";
 
 export type CarouselSlideProps = {
   ImgComponent?: (
-    props: ComponentPropsWithRef<"img"> & ImgComponentProps
+    props: ComponentPropsWithRef<"img"> & ImgComponentProps,
   ) => JSX.Element;
   imgUrl?: string;
   /** @default "500px" */

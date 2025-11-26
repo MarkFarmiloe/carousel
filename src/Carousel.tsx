@@ -30,7 +30,7 @@ const Carousel = ({
     slides,
     slideIndexProp,
     onSlideIndexChange,
-    autoAdvanceInterval
+    autoAdvanceInterval,
   );
   return (
     <div data-testid="carousel">

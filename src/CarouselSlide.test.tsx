@@ -16,7 +16,7 @@ describe("CarouselSlide", () => {
     render(<CarouselSlide {...props} />);
     const figcaption = screen.getByTestId("caption");
     expect(figcaption).toHaveTextContent(
-      `${props.description} ${props.attribution}`
+      `${props.description} ${props.attribution}`,
     );
   });
   it("passes other props through to the <figure>", () => {
