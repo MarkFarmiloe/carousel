@@ -18,6 +18,7 @@ export type CarouselProps = {
   defaultImgHeight?: CarouselSlideProps["imgHeight"];
 };
 
+// Component to orchestrate everything.
 const Carousel = ({
   slides,
   slideIndex: slideIndexProp,
