@@ -1,4 +1,4 @@
-import { ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import styled from "styled-components";
 
 const DEFAULT_IMG_HEIGHT = "500px";

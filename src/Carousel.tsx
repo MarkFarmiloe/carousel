@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import CarouselButton from "./CarouselButton";
-import CarouselSlide, { CarouselSlideProps } from "./CarouselSlide";
+import CarouselSlide, { type CarouselSlideProps } from "./CarouselSlide";
 import { useSlideIndex } from "./useSlideIndex";
 
 type Slide = {
